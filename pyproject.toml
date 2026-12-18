@@ -16,6 +16,18 @@ stopky = "stopky:main"
 requires = ["uv_build>=0.13.15,<0.14.0"]
 build-backend = "uv_build"
 
+[tool.tox]
+requires = ["tox>=4.22", "tox-uv"]
+env_list = ["3.10", "3.11", "3.12", "3.13", "3.14"]
+
+[tool.tox.env_run_base]
+dependency_groups = ["dev"]
+commands = [["pytest", { replace = "posargs", default = ["tests"], extend = true }]]
+
+[tool.tox.env.type]
+dependency_groups = ["dev"]
+commands = [["mypy", "src"]]
+
 [dependency-groups]
 dev = [
     "mypy>=2.5.0",
