@@ -24,20 +24,43 @@ While this approach works most of the time, it is prone to errors especially due
 
 Stopky addresses this issue by utilizing `time.perf_counter`, and builds it into a reliable stopwatch class.
 
-Here's a simple example of how to use Stopky:
+### Simple example:
 ```python
 from stopky import Stopky
 
 timer = Stopky()
 # ... some code to measure ...
 timer.stop()
-# ... some more code ...
-timer.start()
 # ... some more code to measure ...
 print(f"Elapsed time: {timer.total_seconds()}") 
 ```
 
 There is no need to pass around start and end times and figure out if the implicit timer is still running or not.
+
+### Advanced example:
+
+```python
+from stopky import Stopky
+
+class Example:
+    def __init__(self):
+        self.timer = Stopky()
+
+    def run(self):
+        self.timer.reset()
+        self.timer.start()
+        # ... some code ...
+        while self.timer.total_seconds() <= 5:
+            # ... some code ...
+            if success_condition:
+                self.timer.stop()
+                break
+        else:
+            # ... some code ...
+            return
+        # ... some code ...
+        print(f"Elapsed time: {self.timer.total_seconds()}")
+```
 
 ## 📦 Installation
 
