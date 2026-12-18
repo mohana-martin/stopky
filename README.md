@@ -1,0 +1,48 @@
+# ⏱️ Stopky - A Python Stopwatch
+
+![Python Versions](https://img.shields.io/pypi/pyversions/stopky)
+[![codecov](https://codecov.io/gh/mohana-martin/stopky/branch/main/graph/badge.svg)](https://codecov.io/gh/mohana-martin/stopky)
+
+Stopky is a lightweight and flexible class for measuring elapsed time with ease. It provides a simple interface for creating stopwatches, supporting features like autostart, custom start values, and logging integration.
+
+## ⚠️ Common Mistake
+
+Have you measured elapsed time using Python's built-in `time.time` like this:
+
+```python
+import time
+
+start = time.time()
+# ... some code to measure ...
+end = time.time()
+elapsed = end - start
+```
+
+While this approach works most of the time, it is prone to errors especially due to relying on the system clock and its updates via NTP or other time synchronization mechanisms. These updates can cause jumps in the current time, leading to inaccurate or even negative elapsed times.
+
+## ✅ Stopky Solution
+
+Stopky addresses this issue by utilizing `time.perf_counter`, and builds it into a reliable stopwatch class.
+
+Here's a simple example of how to use Stopky:
+```python
+from stopky import Stopky
+
+timer = Stopky()
+# ... some code to measure ...
+timer.stop()
+# ... some more code ...
+timer.start()
+# ... some more code to measure ...
+print(f"Elapsed time: {timer.total_seconds()}") 
+```
+
+There is no need to pass around start and end times and figure out if the implicit timer is still running or not.
+
+## 📦 Installation
+
+You can install Stopky using pip:
+```bash
+pip install stopky
+```
+
