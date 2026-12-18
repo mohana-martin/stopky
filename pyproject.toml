@@ -42,6 +42,15 @@ commands = [["pytest", { replace = "posargs", default = ["tests"], extend = true
 dependency_groups = ["dev"]
 commands = [["mypy", "src"]]
 
+[tool.coverage.run]
+relative_files = true
+source = ["stopky"]
+
+[tool.tox.env.cov]
+base_python = ["3.14"]
+package = "editable"
+commands = [["pytest", "--cov=stopky", "--cov-report=term-missing", { replace = "posargs", default = ["tests"], extend = true }]]
+
 [dependency-groups]
 dev = [
     "mypy>=2.5.0",
