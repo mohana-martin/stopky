@@ -7,6 +7,9 @@ on:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
+    permissions:
+      contents: write
+      pull-requests: write
     strategy:
       fail-fast: false
       matrix:
@@ -18,3 +21,6 @@ jobs:
           enable-cache: true
       - run: uv tool install tox --with tox-uv
       - run: tox run -e type
+      - uses: py-cov-action/python-coverage-comment-action@v3
+        with:
+          GITHUB_TOKEN: ${{ github.token }}
