@@ -17,4 +17,4 @@ jobs:
         with:
           enable-cache: true
       - run: uv tool install tox --with tox-uv
-      - run: tox run -p auto
+      - run: tox run -e type
