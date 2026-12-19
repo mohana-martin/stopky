@@ -78,7 +78,7 @@ class TestStopky:
 
             def test_logger_child_false(self):
 
-                with pytest.raises(ValueError):
+                with pytest.raises(TypeError):
                     Stopky(logger="wrong", logger_child=False)
 
         class Test_start_value:

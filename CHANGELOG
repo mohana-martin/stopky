@@ -1,0 +1,11 @@
+# Changelog
+
+## [1.1.0] - 19/12/2026
+
+### Added
+- added a `CHANGELOG.md` file to track changes in the project
+- added `py.typed` file to indicate the package is typed
+
+### Changed
+- adjusted `README.md` with typo fixes and extended the advanced example
+- adjusted `Stopky` initialization to raise `TypeError` for invalid logger instead of `ValueError`

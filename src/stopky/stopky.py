@@ -37,17 +37,18 @@ class Stopky(object):
             Initial timer reading in seconds, by default 0
         logger : Optional[logging.Logger], optional
             Logger instance to use for logging, by default None (uses module-level logger). If provided, the logger will be a child of the provided logger with the class name as its name.
+        logger_child : bool, optional
+            Flag indicating whether a child logger should be generated from the provided logger, by default True
         """
 
         if logger is None:
             self._logger = logging.getLogger(__name__)
+        elif not isinstance(logger, logging.Logger):
+            raise TypeError("Invalid logger provided.")
+        elif logger_child:
+            self._logger = logger.getChild(self.__class__.__name__)
         else:
-            if logger_child:
-                self._logger = logger.getChild(self.__class__.__name__)
-            elif isinstance(logger, logging.Logger):
-                self._logger = logger
-            else:
-                raise ValueError("Invalid logger provided.")
+            self._logger = logger
 
         if name is None:
             with _lock:
