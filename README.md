@@ -1,7 +1,7 @@
 # ⏱️ Stopky - A Python Stopwatch
 
 ![Python Versions](https://img.shields.io/pypi/pyversions/stopky)
-[![codecov](https://codecov.io/gh/mohana-martin/stopky/branch/main/graph/badge.svg)](https://codecov.io/gh/mohana-martin/stopky)
+[![Coverage badge](https://github.com/mohana-martin/stopky/raw/python-coverage-comment-action-data/badge.svg)](https://github.com/mohana-martin/stopky/tree/python-coverage-comment-action-data)
 
 Stopky is a lightweight and flexible class for measuring elapsed time with ease. It provides a simple interface for creating stopwatches, supporting features like autostart, custom start values, and logging integration.
 
