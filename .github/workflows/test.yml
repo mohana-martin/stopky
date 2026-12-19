@@ -7,9 +7,6 @@ on:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
-    permissions:
-      contents: write
-      pull-requests: write
     strategy:
       fail-fast: false
       matrix:
@@ -20,7 +17,19 @@ jobs:
         with:
           enable-cache: true
       - run: uv tool install tox --with tox-uv
-      - run: tox run -e type
+      - run: tox run-parallel
+
+  coverage:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv tool install tox --with tox-uv
+      - run: tox run -e cov
       - uses: py-cov-action/python-coverage-comment-action@v3
         with:
           GITHUB_TOKEN: ${{ github.token }}
